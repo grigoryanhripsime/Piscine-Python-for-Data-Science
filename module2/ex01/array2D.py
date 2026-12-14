@@ -12,6 +12,10 @@ def slice_me(family: list, start: int, end: int) -> list:
         print("Error: all rows must have the same length")
         return None
 
+    if not isinstance(start, int) or not isinstance(end, int):
+        print("Error: start and end must be integers")
+        return None
+
     shape = (len(family), len(family[0]))
     print(f"My shape is : {shape}")
 
