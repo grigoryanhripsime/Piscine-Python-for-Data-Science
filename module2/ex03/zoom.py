@@ -1,9 +1,11 @@
 from load_image import ft_load
 import matplotlib.pyplot as plt
-import numpy as np
 
 
 def main():
+    """
+    Load, crop, and display the animal image.
+    """
     try:
         img = ft_load("animal.jpeg")
         if img is None:
