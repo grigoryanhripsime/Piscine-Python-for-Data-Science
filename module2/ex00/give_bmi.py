@@ -20,7 +20,11 @@ def give_bmi(
             print("Error: Height must be positive")
             return None
 
-    return [w / (h ** 2) for h, w in zip(height, weight)]
+    try:
+        return [w / (h ** 2) for h, w in zip(height, weight)]
+    except (ZeroDivisionError, OverflowError):
+        print("Error: BMI calculation is outside the supported numeric range")
+        return None
 
 
 def apply_limit(bmi: list[int | float], limit: int) -> list[bool]:
