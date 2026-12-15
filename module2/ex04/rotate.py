@@ -12,9 +12,9 @@ def main():
         if img is None:
             return
 
-        print(img)
-
         crop = img[100:500, 450:850, 0]
+        print(f"The shape of image is: {crop.shape}")
+        print(crop)
 
         transposed = np.array(transpose_image(crop))
         print(f"New shape after Transpose: {transposed.shape}")
@@ -25,6 +25,7 @@ def main():
 
     except Exception as e:
         print(f"Error: {e}")
+
 
 def transpose_image(image):
     """Transpose a 2D array using two loops."""
