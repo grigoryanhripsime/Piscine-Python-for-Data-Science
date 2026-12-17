@@ -8,6 +8,9 @@ def slice_me(family: list, start: int, end: int) -> list:
     if not all(isinstance(row, list) for row in family):
         print("Error: family must be a 2D list")
         return None
+    if any(isinstance(value, list) for row in family for value in row):
+        print("Error: family must be a 2D list")
+        return None
     if not all(len(row) == len(family[0]) for row in family):
         print("Error: all rows must have the same length")
         return None
